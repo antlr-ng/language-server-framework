@@ -1,0 +1,55 @@
+{
+    "name": "antlr-ng-language-server-framework",
+    "version": "0.1.0",
+    "description": "A framework for building antlr-ng based language servers",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/antlr-ng/language-server-framework"
+    },
+    "bugs": {
+        "url": "https://github.com/antlr-ng/language-server-framework/issues"
+    },
+    "homepage": "https://github.com/antlr-ng/language-server-framework#readme",
+    "type": "module",
+    "main": "./out/index.mjs",
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "test": "vitest run --no-watch --no-coverage",
+        "test-coverage": "vitest run --no-watch --coverage",
+        "lint": "eslint \"./src/**/*.ts\" \"./tests/**/*.ts\"",
+        "check": "npm run lint && npm run tsc:native -- -b && npm run bundle",
+        "tsc:native": "node ./node_modules/typescript-native/bin/tsc",
+        "bundle": "vite build --mode debug",
+        "bundle:package": "vite build --mode production",
+        "build": "npm run bundle",
+        "build:package": "npm run bundle:package"
+    },
+    "allowScripts": {
+        "esbuild": true,
+        "fsevents": true
+    },
+    "dependencies": {
+        "antlr4-c3": "3.5.1",
+        "antlr4ng": "3.1.0",
+        "vscode-languageserver": "11.0.2",
+        "vscode-languageserver-textdocument": "1.0.16"
+    },
+    "devDependencies": {
+        "@eslint/js": "10.0.1",
+        "@stylistic/eslint-plugin": "6.1.0",
+        "@types/node": "26.6.12",
+        "@vitest/coverage-v8": "5.1.2",
+        "eslint": "10.17.0",
+        "eslint-plugin-jsdoc": "65.8.4",
+        "eslint-plugin-prefer-arrow": "1.2.3",
+        "tsx": "4.23.16",
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.76.0",
+        "typescript-native": "npm:typescript@7.0.2",
+        "vite": "8.4.4",
+        "vitest": "5.1.2"
+    }
+}

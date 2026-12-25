@@ -1,0 +1,26 @@
+{
+    "files.exclude": {
+        "out": false,
+        "dist": false,
+        "coverage": false
+    },
+    "search.exclude": {
+        "out": true,
+        "dist": true,
+        "coverage": true
+    },
+    "typescript.tsdk": "./node_modules/typescript/lib",
+    "chat.tools.terminal.autoApprove": {
+        "npx tsc": true,
+        "npx eslint": true,
+        "npx vitest": true,
+        "npm run test": true,
+        "npm run lint": true,
+        "npm run build": true,
+        "npm run check": true,
+        "git rev-parse": true,
+        "git status": true,
+        "git diff": true,
+        "gh": true
+    }
+}
