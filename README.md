@@ -28,20 +28,24 @@ The current release is `1.0.0`. The package is published as `@antlr-ng/language-
 - `DocumentStore` for open documents and incremental content changes, and `TextUtilities` for position/offset
   conversion.
 - `AnalysisScheduler` for debounced, cancellable document analyses with a per-document result cache.
+- Config-driven syntax features: `SemanticTokensProvider`, `DocumentSymbolProvider` (outline) and
+  `FoldingRangeProvider`, configured through `ILanguageFeatureConfig`.
+- Consumer-implemented completion and navigation interfaces: `ICompletionProvider`, `IDefinitionProvider`,
+  `IReferenceProvider` and `IHoverProvider` (no antlr4-c3 dependency).
 - Node.js platform services: `NodePlatformService` and `NodeFileSystem` with in-memory file overrides.
 - Official LSP protocol types and utilities re-exported from `vscode-languageserver-protocol`.
 - Official `vscode-languageserver` connection wiring: `@antlr-ng/language-server-framework/node` re-exports the Node API
   (`createConnection`, protocol types and helpers) and `@antlr-ng/language-server-framework/browser` re-exports the
   browser API.
+- `LspTestHarness` in the Node entry point for editor-free LSP tests over in-process streams.
 
-Planned for later releases: diagnostics publishing/pull hooks, config-driven semantic tokens, outline and folding
-helpers, completion/navigation interfaces with antlr4-c3 adapters and a reusable LSP test harness.
+Planned for later releases: diagnostics publishing/pull plumbing and additional language feature helpers.
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [Getting Started](doc/getting-started.md) | Build a language server and test an LSP connection without an editor |
+| [Getting Started](doc/getting-started.md) | Build a server, configure syntax features and test without an editor |
 | [Release notes](release-notes.md) | Versioned release notes |
 | [ADRs](doc/adr/README.md) | Architecture decision records |
 

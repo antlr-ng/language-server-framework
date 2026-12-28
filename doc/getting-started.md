@@ -199,6 +199,72 @@ constructor argument sets the diagnostic source for failures thrown by the runne
 Use `scheduler.schedule(job, delay)` after edits, `scheduler.analyze(job)` for immediate work,
 `scheduler.cancel(uri)`, `scheduler.remove(uri)` for closed documents and `scheduler.dispose()` on shutdown.
 
+### Config-driven syntax features
+
+`SemanticTokensProvider`, `DocumentSymbolProvider` (outline) and `FoldingRangeProvider` share an
+`ILanguageFeatureConfig`. Token types and symbol kinds come from the generated lexer/parser; no antlr4-c3 dependency is
+required.
+
+```ts
+import {
+    DocumentSymbolProvider, FoldingRangeKind, FoldingRangeProvider, SemanticTokensProvider,
+    SymbolKind, type ILanguageFeatureConfig,
+} from "@antlr-ng/language-server-framework";
+import { CharStream, CommonTokenStream } from "antlr4ng";
+import { MyLexer, MyParser } from "./generated/index.js";
+
+const config: ILanguageFeatureConfig = {
+    semanticTokens: [
+        { tokenType: MyLexer.IDENTIFIER, semanticType: "variable" },
+        { tokenType: MyLexer.KEYWORD, semanticType: "keyword" },
+    ],
+    outline: [
+        { ruleName: "functionDecl", kind: SymbolKind.Function, nameTokenType: MyLexer.IDENTIFIER },
+    ],
+    folding: [
+        { ruleName: "functionDecl", kind: FoldingRangeKind.Region },
+    ],
+};
+
+const semanticTokens = new SemanticTokensProvider(config);
+const documentSymbols = new DocumentSymbolProvider(config);
+const foldingRanges = new FoldingRangeProvider(config);
+
+const lexer = new MyLexer(CharStream.fromString(text));
+const tokens = lexer.getAllTokens();
+const parser = new MyParser(new CommonTokenStream(lexer));
+const tree = parser.document();
+
+const semantic = semanticTokens.getTokens(tokens);
+const symbols = documentSymbols.getDocumentSymbols(tree, parser.ruleNames);
+const folding = foldingRanges.getFoldingRanges(tree, parser.ruleNames);
+const legend = semanticTokens.legend;
+```
+
+Advertise `legend` in the server capability (`semanticTokensProvider.legend`) and return `semantic` from semantic
+token requests. Use `ParseTreeUtilities` for token/context range conversions in custom providers.
+
+### Completion and navigation interfaces
+
+The framework defines provider interfaces; the consumer implements them with its own symbol model (antlr4-c3 is not a
+framework dependency):
+
+```ts
+import type {
+    ICompletionProvider, IDefinitionProvider, IHoverProvider, IReferenceProvider,
+} from "@antlr-ng/language-server-framework";
+
+const completion: ICompletionProvider = {
+    getCompletion: (uri, position, context, token) => {
+        // Return CompletionItem[] / CompletionList from your completion model.
+        return [];
+    },
+};
+```
+
+`ICompletionProvider`, `IDefinitionProvider`, `IReferenceProvider` and `IHoverProvider` use official LSP result types
+and accept the standard cancellation token and request context.
+
 ### Responsive serving
 
 `vscode-languageserver` runs request handlers asynchronously and supports `$/cancelRequest`. Pass the handler's
@@ -250,32 +316,28 @@ connection.listen();
 
 ## Testing a connection without an editor
 
-Use `StreamMessageReader` and `StreamMessageWriter` with two `PassThrough` streams to create a client and a server
-connection in the same process:
+`LspTestHarness` from the Node entry point creates a client and server connection pair over two `PassThrough` streams
+and offers an `initialize()` helper that sends `initialize` plus `initialized`:
 
 ```ts
-import { PassThrough } from "node:stream";
-import {
-    createConnection, StreamMessageReader, StreamMessageWriter,
-} from "@antlr-ng/language-server-framework/node";
+import { LspTestHarness } from "@antlr-ng/language-server-framework/node";
 
-const clientToServer = new PassThrough();
-const serverToClient = new PassThrough();
-const server = createConnection(
-    new StreamMessageReader(clientToServer),
-    new StreamMessageWriter(serverToClient),
-);
-const client = createConnection(
-    new StreamMessageReader(serverToClient),
-    new StreamMessageWriter(clientToServer),
-);
-server.listen();
-client.listen();
+const harness = new LspTestHarness();
+try {
+    harness.server.onInitialize(() => {
+        return { capabilities: { documentSymbolProvider: true }, serverInfo: { name: "test-server" } };
+    });
+
+    const result = await harness.initialize();
+    expect(result.capabilities.documentSymbolProvider).toBe(true);
+} finally {
+    harness.dispose();
+}
 ```
 
-With this pair, tests can call `client.sendRequest(...)` and `client.sendNotification(...)` and inspect the responses
-the server handlers produce. Avoid the raw `process.stdin`/`process.stdout` overload in in-process tests because the
-Node connection installs process exit handling for stream end events.
+With `harness.client` and `harness.server`, tests can call `sendRequest(...)` and `sendNotification(...)` and inspect
+the responses the server handlers produce. Avoid the raw `process.stdin`/`process.stdout` overload in in-process tests
+because the Node connection installs process exit handling for stream end events.
 
 ## Next steps
 

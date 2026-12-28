@@ -7,6 +7,7 @@ const nodeBuiltins = builtinModules.flatMap((moduleName) => {
 });
 
 const runtimeDependencies = [
+    "antlr4ng",
     "vscode-languageserver",
     "vscode-languageserver-protocol",
 ];

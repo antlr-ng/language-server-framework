@@ -14,3 +14,4 @@ export * from "vscode-languageserver/node";
 
 export { NodeFileSystem } from "./node/NodeFileSystem.js";
 export { NodePlatformService } from "./node/NodePlatformService.js";
+export { LspTestHarness } from "./testing/LspTestHarness.js";

@@ -18,5 +18,9 @@ export type {
 } from "./analysis/AnalysisScheduler.js";
 export * from "./api/lspTypes.js";
 export * from "./api/types.js";
+export { DocumentSymbolProvider } from "./features/DocumentSymbolProvider.js";
+export { FoldingRangeProvider } from "./features/FoldingRangeProvider.js";
+export { ParseTreeUtilities } from "./features/ParseTreeUtilities.js";
+export { SemanticTokensProvider } from "./features/SemanticTokensProvider.js";
 export { DocumentStore } from "./workspace/DocumentStore.js";
 export { TextUtilities } from "./workspace/TextUtilities.js";

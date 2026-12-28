@@ -59,6 +59,7 @@
         "fsevents": true
     },
     "dependencies": {
+        "antlr4ng": "3.1.0",
         "vscode-languageserver": "11.0.2",
         "vscode-languageserver-protocol": "3.18.7"
     },

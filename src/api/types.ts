@@ -4,7 +4,8 @@
  */
 
 import type {
-    DiagnosticSeverity, DiagnosticTag, FileChangeType, FoldingRangeKind,
+    CancellationToken, CompletionContext, CompletionItem, CompletionList, DiagnosticSeverity, DiagnosticTag,
+    FileChangeType, FoldingRangeKind, Hover, Location, LocationLink, Position, ReferenceContext, SymbolKind,
 } from "vscode-languageserver-protocol";
 
 /** A position in a document, using LSP conventions: 0-based lines and columns. */
@@ -118,6 +119,111 @@ export interface IAnalysisChangedEvent {
 
 /** Function that evaluates a predicate expression from an action file. */
 export type PredicateFunction = (predicate: string) => boolean;
+
+/** A synchronous or asynchronous result returned by a feature provider. */
+export type ProviderResult<T> = T | Promise<T>;
+
+/** Maps a lexer token type to a semantic token type and optional modifiers. */
+export interface ISemanticTokenRule {
+    /** The lexer token type to highlight. */
+    tokenType: number;
+
+    /** The semantic token type, e.g. a value of `SemanticTokenTypes`. */
+    semanticType: string;
+
+    /** Optional token modifiers, e.g. values of `SemanticTokenModifiers`. */
+    modifiers?: string[];
+}
+
+/** Describes a parser rule that declares a document symbol for the outline. */
+export interface IOutlineRule {
+    /** The parser rule name, as listed in `parser.ruleNames`. */
+    ruleName: string;
+
+    /** The LSP symbol kind for symbols declared by this rule. */
+    kind: SymbolKind;
+
+    /** Optional token type used for the symbol name; defaults to the first token of the rule context. */
+    nameTokenType?: number;
+
+    /** Optional token type used for the symbol detail. */
+    detailTokenType?: number;
+}
+
+/** Describes a parser rule whose context creates a foldable region. */
+export interface IFoldingRule {
+    /** The parser rule name, as listed in `parser.ruleNames`. */
+    ruleName: string;
+
+    /** Optional folding range kind, e.g. `FoldingRangeKind.Comment`. */
+    kind?: FoldingRangeKind;
+}
+
+/** Configuration for the config-driven syntax features (semantic tokens, outline and folding). */
+export interface ILanguageFeatureConfig {
+    /** Maps lexer token types to semantic token types and modifiers. */
+    semanticTokens?: ISemanticTokenRule[];
+
+    /** Parser rules that declare document symbols. */
+    outline?: IOutlineRule[];
+
+    /** Parser rules that create folding ranges. */
+    folding?: IFoldingRule[];
+}
+
+/** Provides code completion candidates to the LSP layer. */
+export interface ICompletionProvider {
+    /**
+     * @param uri The document URI.
+     * @param position The cursor position.
+     * @param context Optional completion trigger context.
+     * @param token Optional cancellation token.
+     *
+     * @returns The completion items or list, if any.
+     */
+    getCompletion(uri: string, position: Position, context?: CompletionContext,
+        token?: CancellationToken): ProviderResult<CompletionItem[] | CompletionList | undefined>;
+}
+
+/** Resolves the definition of a symbol at a position. */
+export interface IDefinitionProvider {
+    /**
+     * @param uri The document URI.
+     * @param position The symbol position.
+     * @param token Optional cancellation token.
+     *
+     * @returns The definition location(s), if found.
+     */
+    getDefinition(uri: string, position: Position,
+        token?: CancellationToken): ProviderResult<Location | Location[] | LocationLink[] | undefined>;
+}
+
+/** Finds references to a symbol at a position. */
+export interface IReferenceProvider {
+    /**
+     * @param uri The document URI.
+     * @param position The symbol position.
+     * @param context Optional reference context.
+     * @param token Optional cancellation token.
+     *
+     * @returns The reference locations, if any.
+     */
+    getReferences(uri: string, position: Position, context?: ReferenceContext,
+        token?: CancellationToken): ProviderResult<Location[] | undefined>;
+}
+
+/** Provides hover information for a position. */
+export interface IHoverProvider {
+    /**
+     * @param uri The document URI.
+     * @param position The hover position.
+     * @param token Optional cancellation token.
+     *
+     * @returns The hover content, if any.
+     */
+    getHover(uri: string, position: Position,
+        token?: CancellationToken): ProviderResult<Hover | undefined>;
+}
 
 /** Minimal file statistics required by analysis tools. */
 export interface IFileStats {

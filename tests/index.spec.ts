@@ -12,6 +12,10 @@ describe("language-server-framework entry points", () => {
     it("Exposes the host-neutral core and the official LSP protocol types", () => {
         expect(entry.AnalysisScheduler).toBeTypeOf("function");
         expect(entry.DocumentStore).toBeTypeOf("function");
+        expect(entry.DocumentSymbolProvider).toBeTypeOf("function");
+        expect(entry.FoldingRangeProvider).toBeTypeOf("function");
+        expect(entry.ParseTreeUtilities).toBeTypeOf("function");
+        expect(entry.SemanticTokensProvider).toBeTypeOf("function");
         expect(entry.TextUtilities).toBeTypeOf("function");
         expect(entry.Emitter).toBeTypeOf("function");
         expect(entry.CancellationTokenSource).toBeTypeOf("function");
@@ -23,6 +27,7 @@ describe("language-server-framework entry points", () => {
     it("Exposes the Node.js transport and platform services", () => {
         expect(nodeEntry.createConnection).toBeTypeOf("function");
         expect(nodeEntry.StreamMessageReader).toBeTypeOf("function");
+        expect(nodeEntry.LspTestHarness).toBeTypeOf("function");
         expect(nodeEntry.NodeFileSystem).toBeTypeOf("function");
         expect(nodeEntry.NodePlatformService).toBeTypeOf("function");
     });
