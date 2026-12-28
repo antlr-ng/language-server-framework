@@ -1,0 +1,22 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": false,
+        "declaration": true,
+        "emitDeclarationOnly": true,
+        "outDir": "out",
+        "rootDir": "src",
+        "sourceMap": false,
+        "inlineSources": false
+    },
+    "include": [
+        "src/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules/**",
+        "out/**",
+        "coverage/**",
+        "tests/**",
+        "**/generated/*"
+    ]
+}

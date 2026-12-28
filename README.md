@@ -1,9 +1,45 @@
+<p align="center">
+<img src="doc/antlr-ng-logo.png" title="ANTLR Next Generation" alt="antlr-ng the parser generator" height="200"/><br/>
+<label style="font-size: 90%">Part of the Next Generation ANTLR Project</label>
+</p>
+<hr />
+
 # language-server-framework
 
 A framework for building language servers for languages parsed with antlr-ng. It provides generic language-server
-infrastructure: document synchronization and incremental edits, debounced analysis scheduling with cancellation,
-diagnostics publishing and hooks, semantic highlighting/outline/folding helpers, completion and navigation interfaces,
-and LSP wiring for Node and browser workers.
+infrastructure and uses the official [`vscode-languageserver`](https://www.npmjs.com/package/vscode-languageserver)
+packages for LSP types and transport.
 
 The `.g4` grammar language server in [antlr-ng/language-server](https://github.com/antlr-ng/language-server) is the
 first consumer.
+
+## Status
+
+The current release is `1.0.0`. The package is published as `@antlr-ng/language-server-framework`.
+
+## Features
+
+- Generic DTOs for positions, ranges, diagnostics, documents, file events and analysis state.
+- `DocumentStore` for open documents and incremental content changes, and `TextUtilities` for position/offset
+  conversion.
+- `AnalysisScheduler` for debounced, cancellable document analyses with a per-document result cache.
+- Node.js platform services: `NodePlatformService` and `NodeFileSystem` with in-memory file overrides.
+- Official LSP protocol types and utilities re-exported from `vscode-languageserver-protocol`.
+- Official `vscode-languageserver` connection wiring: `@antlr-ng/language-server-framework/node` re-exports the Node API
+  (`createConnection`, protocol types and helpers) and `@antlr-ng/language-server-framework/browser` re-exports the
+  browser API.
+
+Planned for later releases: diagnostics publishing/pull hooks, config-driven semantic tokens, outline and folding
+helpers, completion/navigation interfaces with antlr4-c3 adapters and a reusable LSP test harness.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [Getting Started](doc/getting-started.md) | Build a language server and test an LSP connection without an editor |
+| [Release notes](release-notes.md) | Versioned release notes |
+| [ADRs](doc/adr/README.md) | Architecture decision records |
+
+## Requirements
+
+- Node.js 24 or newer.

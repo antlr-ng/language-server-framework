@@ -7,10 +7,8 @@ const nodeBuiltins = builtinModules.flatMap((moduleName) => {
 });
 
 const runtimeDependencies = [
-    "antlr4-c3",
-    "antlr4ng",
     "vscode-languageserver",
-    "vscode-languageserver-textdocument",
+    "vscode-languageserver-protocol",
 ];
 
 export default defineConfig(({ mode }) => {
@@ -22,14 +20,16 @@ export default defineConfig(({ mode }) => {
         ],
         build: {
             outDir: "out",
-            target: "node20",
+            target: "node24",
             minify: false,
             // Inline source maps work in debuggers without fetching the map via a separate file, which some consumers
             // cannot resolve. Production builds omit source maps entirely.
             sourcemap: mode === "debug" ? "inline" : false,
             lib: {
                 entry: {
+                    browser: "src/browser.ts",
                     index: "src/index.ts",
+                    node: "src/node.ts",
                 },
                 formats: ["es"],
                 fileName: (_format, entryName) => {
