@@ -20,7 +20,7 @@ first consumer.
 
 ## Status
 
-The current release is `1.0.0`. The package is published as `@antlr-ng/language-server-framework`.
+The current release is `1.1.0`. The package is published as `@antlr-ng/language-server-framework`.
 
 ## Features
 
