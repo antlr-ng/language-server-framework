@@ -1,3 +1,8 @@
+[![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/antlr-ng/language-server-framework/nodejs.yml?branch=main&style=for-the-badge&color=green&logo=github)](https://github.com/antlr-ng/language-server-framework/actions/workflows/nodejs.yml)
+![License](https://img.shields.io/github/license/antlr-ng/language-server-framework?style=for-the-badge&color=lightgreen)
+[![Weekly Downloads](https://img.shields.io/npm/dw/@antlr-ng/language-server-framework?style=for-the-badge&color=blue)](https://www.npmjs.com/package/@antlr-ng/language-server-framework)
+[![npm version](https://img.shields.io/npm/v/@antlr-ng/language-server-framework?style=for-the-badge&color=yellow)](https://www.npmjs.com/package/@antlr-ng/language-server-framework)
+
 <p align="center">
 <img src="doc/antlr-ng-logo.png" title="ANTLR Next Generation" alt="antlr-ng the parser generator" height="200"/><br/>
 <label style="font-size: 90%">Part of the Next Generation ANTLR Project</label>
